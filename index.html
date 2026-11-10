@@ -1,698 +1,229 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nisamov · Administrador de Sistemas Operativos y Redes</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        :root {
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --line: #e2e8f0;
-            --text: #0b1a2e;
-            --muted: #475569;
-            --blue: #2563eb;
-            --blue-light: #dbeafe;
-            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07);
-            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.10);
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-        .panel {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 2rem;
-            transition: all .3s ease;
-        }
-        .panel:hover {
-            box-shadow: var(--shadow-md);
-        }
-        .badge {
-            display: inline-block;
-            font-size: .7rem;
-            font-weight: 600;
-            padding: 0.25rem 0.9rem;
-            border-radius: 999px;
-            background: var(--blue-light);
-            color: var(--blue);
-            letter-spacing: .01em;
-        }
-        .skill-tag {
-            display: inline-block;
-            background: #f1f5f9;
-            color: #1e293b;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            margin: 0.2rem 0.2rem 0 0;
-            transition: background .2s;
-            cursor: default;
-        }
-        .skill-tag:hover {
-            background: #e2e8f0;
-        }
-        .side-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            transition: .2s;
-            color: var(--muted);
-            text-decoration: none;
-        }
-        .side-link:hover {
-            background: #f1f5f9;
-            color: var(--blue);
-        }
-        .side-link i {
-            width: 1.25rem;
-            text-align: center;
-        }
-        .repo-card {
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 1.5rem;
-            background: white;
-            transition: all .25s ease;
-        }
-        .repo-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--blue);
-            box-shadow: var(--shadow-lg);
-        }
-        .stat-box {
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 1.2rem;
-            background: #fafcff;
-        }
-        .section-title {
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .section-title i {
-            color: var(--blue);
-            font-size: 1.4rem;
-            width: 1.8rem;
-            text-align: center;
-        }
-        .sticky-side {
-            position: sticky;
-            top: 1.5rem;
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-        }
-        .banner-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-        }
-        .banner-item {
-            display: block;
-            border-radius: 16px;
-            overflow: hidden;
-            transition: transform .25s ease, box-shadow .25s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            position: relative;
-        }
-        .banner-item:hover {
-            transform: scale(1.02);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10);
-        }
-        .banner-item img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 330 / 180;
-            object-fit: cover;
-        }
-        .banner-item .banner-label {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-            color: white;
-            padding: 1.5rem 1rem 0.8rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity .3s;
-            text-align: center;
-        }
-        .banner-item:hover .banner-label {
-            opacity: 1;
-        }
-        @media (max-width: 640px) {
-            .banner-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .timeline-item {
-            border-left: 3px solid var(--blue);
-            padding-left: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-        .header-link {
-            transition: color .2s;
-            font-weight: 500;
-        }
-        .header-link:hover {
-            color: var(--blue);
-        }
-        .text-muted {
-            color: var(--muted);
-        }
-        .border-line {
-            border-color: var(--line);
-        }
-        .shadow-card {
-            box-shadow: var(--shadow-sm);
-        }
-        .repo-stats {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-top: 0.25rem;
-        }
-        .repo-stats i {
-            margin-right: 0.2rem;
-        }
-        .status-badge {
-            display: inline-block;
-            background: #fef3c7;
-            color: #b45309;
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-        .footer-icon {
-            color: var(--blue);
-            margin: 0 0.2rem;
-        }
-        .avatar-placeholder,
-        .avatar-large {
-            display: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nisamov · Administración de sistemas Linux y redes</title>
+<meta name="description" content="Nisamov, administrador de sistemas Linux y redes. Autor de Linux Core y Hikarune.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/84858098?s=64&v=4">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bar:#161b22;--line:#30363d;--tx:#e6edf3;--mu:#8b949e;--ln:#4493f8;--gr:#3fb950;--pill:#388bfd26;--hv:#1c2128}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5}
+a{color:var(--ln);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:12px}
+.top{background:var(--bar);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1280px;margin:0 auto;padding:14px 24px 0}
+.crumb{font-size:14px;margin-bottom:12px}
+.crumb b{font-weight:600}
+.crumb span{color:var(--mu)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{color:var(--tx);padding:8px 14px 12px;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
+.tabs a:hover{background:var(--hv);text-decoration:none;border-radius:6px 6px 0 0;border-bottom-color:#6e7681}
+.tabs a.on{border-bottom-color:#f78166;font-weight:600}
+.layout{max-width:1280px;margin:0 auto;padding:24px;display:grid;grid-template-columns:296px 1fr;gap:32px}
+.side img{width:100%;max-width:296px;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:block}
+.side h1{font-size:26px;line-height:1.25;font-weight:600;margin-top:16px}
+.side .h{font-size:20px;color:var(--mu);font-weight:300}
+.side .bio{margin:16px 0}
+.side ul{list-style:none;margin-top:16px;font-size:14px}
+.side li{padding:3px 0;color:var(--mu)}
+.side li a{color:var(--tx)}
+.side li a:hover{color:var(--ln)}
+.side hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.side h2{font-size:16px;font-weight:600;margin-bottom:8px}
+.btn{display:block;text-align:center;padding:5px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bar);color:var(--tx);font-weight:500;margin-top:16px}
+.btn:hover{background:var(--hv);text-decoration:none;border-color:#6e7681}
+.box{border:1px solid var(--line);border-radius:6px;margin-bottom:24px;background:var(--bg)}
+.box-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bar);padding:10px 16px;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;font-size:14px}
+.box-h .t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--mu)}
+.box-h .t b{color:var(--tx);font-weight:600}
+.box-b{padding:24px 32px}
+.box-b h2{font-size:24px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.box-b h3{font-size:16px;font-weight:600;margin:20px 0 8px}
+.box-b p{margin-bottom:14px}
+.box-b ul{padding-left:24px;margin-bottom:14px}
+.box-b li{margin:4px 0}
+.lab{font-size:12px;font-weight:500;padding:0 7px;border:1px solid var(--line);border-radius:2em;color:var(--mu);line-height:18px;display:inline-block}
+.sec-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-title h2{border:0;padding:0;margin:0;font-size:28px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.topics span{background:var(--pill);color:var(--ln);border-radius:2em;padding:0 10px;font-size:12px;font-weight:500;line-height:22px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mu);font-size:12px;margin:12px 0 4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.files{width:100%;border-collapse:collapse;margin:0}
+.files td{padding:8px 16px;border-top:1px solid var(--line);font-size:14px}
+.files tr:first-child td{border-top:0}
+.files td:first-child{width:220px;white-space:nowrap}
+.files td:last-child{color:var(--mu)}
+.files tr:hover td{background:var(--hv)}
+.fi{color:var(--mu);margin-right:8px;font-size:13px}
+.files .d .fi{color:#54aeff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.pin{border:1px solid var(--line);border-radius:6px;padding:16px}
+.pin .n{font-weight:600;font-size:14px}
+.pin p{color:var(--mu);font-size:12px;margin:8px 0 14px}
+.tl{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:4px 16px}
+.tl:first-child{border-top:0;padding-top:0}
+.tl time{color:var(--mu);font-size:13px}
+.tl b{font-weight:600}
+.tl p{color:var(--mu);margin:2px 0 0!important}
+.st{display:grid;grid-template-columns:130px 1fr;gap:8px 16px}
+.st dt{color:var(--mu)}
+footer{max-width:1280px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--mu);font-size:12px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side img{max-width:200px}.two,.tl,.st{grid-template-columns:1fr}.box-b{padding:20px}.files td:first-child{width:auto}.files td:last-child{display:none}}
+</style>
 </head>
 <body>
+<div class="top"><div class="in">
+  <div class="crumb"><b>Nisamov</b> <span>/</span> <a href="https://github.com/nisamov/nisamov" target="_blank" rel="noopener">README.md</a></div>
+  <nav class="tabs">
+    <a href="#inicio" class="on">Inicio</a>
+    <a href="#linuxcore">Linux Core</a>
+    <a href="#hikarune">Hikarune</a>
+    <a href="#otros">Otros repositorios</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</div></div>
 
-    <header class="bg-white/80 backdrop-blur-md border-b border-gray-200/60 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div>
-                    <h1 class="font-extrabold text-xl tracking-tight">Nisamov</h1>
-                    <p class="text-xs text-gray-500 font-medium">Administrador Técnico de Sistemas y Redes</p>
-                </div>
-            </div>
-            <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-600">
-                <a href="#perfil" class="header-link">Perfil</a>
-                <a href="#experiencia" class="header-link">Experiencia</a>
-                <a href="#educacion" class="header-link">Educación</a>
-                <a href="#proyectos" class="header-link">Proyectos</a>
-                <a href="#aptitudes" class="header-link">Aptitudes</a>
-                <a href="#recursos" class="header-link">Recursos</a>
-            </nav>
-        </div>
-    </header>
+<div class="layout">
+<aside class="side" id="inicio">
+  <img src="https://avatars.githubusercontent.com/u/84858098?v=4" alt="Nisamov">
+  <h1>Nisamov<br><span class="h">nisamov</span></h1>
+  <p class="bio">Administración Linux · Redes · Seguridad · Infraestructura. Creando Linux Core, documentación técnica de Linux en español.</p>
+  <a class="btn" href="https://github.com/nisamov" target="_blank" rel="noopener">Ver perfil de GitHub</a>
+  <ul>
+    <li>Huesca, Aragón, España</li>
+    <li><a href="https://linuxcore.site" target="_blank" rel="noopener">linuxcore.site</a></li>
+    <li><a href="https://hikarune.online" target="_blank" rel="noopener">hikarune.online</a></li>
+    <li><a href="https://www.linkedin.com/in/nisamov/" target="_blank" rel="noopener">LinkedIn · in/nisamov</a></li>
+    <li><a href="https://nisamov.is-a.dev" target="_blank" rel="noopener">nisamov.is-a.dev</a></li>
+    <li><a href="https://orcid.org/0009-0008-5144-7706" target="_blank" rel="noopener">ORCID</a></li>
+    <li><a href="https://www.credly.com/users/nisamov" target="_blank" rel="noopener">Credly</a></li>
+    <li><a href="https://bsky.app/profile/nisamov.bsky.social" target="_blank" rel="noopener">Bluesky · @nisamov.bsky.social</a></li>
+    <li><a href="https://mastodon.social/@nisamov" target="_blank" rel="noopener">Mastodon · @nisamov@mastodon.social</a></li>
+  </ul>
+  <hr>
+  <h2>Organizaciones</h2>
+  <ul style="margin-top:0"><li><a href="https://github.com/linuxcore" target="_blank" rel="noopener">@linuxcore</a></li></ul>
+</aside>
 
-    <div class="max-w-7xl mx-auto px-6 py-10">
-        <div class="grid lg:grid-cols-12 gap-8">
-
-            <aside class="lg:col-span-4">
-                <div class="sticky-side space-y-6">
-
-                    <section class="panel text-center">
-                        <h2 class="text-2xl font-extrabold">Nisamov</h2>
-                        <p class="text-muted text-sm">@Nisamov</p>
-                        <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>Huesca, Aragón, España</p>
-                        <p class="text-xs text-gray-400"><i class="fa-regular fa-clock mr-1"></i>UTC +02:00</p>
-                        <div class="line border-t border-line mt-6 pt-4 space-y-1 text-left">
-                            <a href="mailto:nisamov.contact@gmail.com" class="side-link">
-                                <i class="fa-solid fa-envelope text-red-500"></i>Correo Electrónico
-                            </a>
-                            <a href="https://github.com/Nisamov" target="_blank" class="side-link">
-                                <i class="fa-brands fa-github"></i>GitHub
-                            </a>
-                            <a href="https://www.linkedin.com/in/nisamov/" target="_blank" class="side-link">
-                                <i class="fa-brands fa-linkedin text-[#0a66c2]"></i>LinkedIn
-                            </a>
-                            <a href="https://nisamov.is-a.dev/" target="_blank" class="side-link">
-                                <i class="fa-solid fa-globe"></i>Dominio Personal
-                            </a>
-                            <a href="https://orcid.org/0009-0008-5144-7706" target="_blank" class="side-link">
-                                <i class="fa-brands fa-orcid text-green-600"></i>ORCID
-                            </a>
-                            <a href="https://hub.docker.com/u/nisamov" target="_blank" class="side-link">
-                                <i class="fa-brands fa-docker text-blue-500"></i>Docker Hub
-                            </a>
-                            <a href="https://stackoverflow.com/users/25016143/nisamov" target="_blank" class="side-link">
-                                <i class="fa-brands fa-stack-overflow text-orange-500"></i>Stack Overflow
-                            </a>
-                            <a href="https://gist.github.com/Nisamov" target="_blank" class="side-link">
-                                <i class="fa-solid fa-code"></i>Gists
-                            </a>
-                            <a href="https://www.credly.com/users/nisamov" target="_blank" class="side-link">
-                                <i class="fa-solid fa-award text-amber-500"></i>Credly
-                            </a>
-                            <a href="https://twitter.com/Nisamov_" target="_blank" class="side-link">
-                                <i class="fa-brands fa-x-twitter"></i>@Nisamov_
-                            </a>
-                        </div>
-                    </section>
-
-                    <section class="panel">
-                        <h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-microchip text-blue-500"></i>Tecnologías clave</h3>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="skill-tag">Linux</span>
-                            <span class="skill-tag">Debian</span>
-                            <span class="skill-tag">Ubuntu</span>
-                            <span class="skill-tag">Docker</span>
-                            <span class="skill-tag">Ansible</span>
-                            <span class="skill-tag">Networking</span>
-                            <span class="skill-tag">DNS</span>
-                            <span class="skill-tag">DHCP</span>
-                            <span class="skill-tag">OpenVPN</span>
-                            <span class="skill-tag">Apache2</span>
-                            <span class="skill-tag">NGINX</span>
-                            <span class="skill-tag">Bash</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">Markdown</span>
-                            <span class="skill-tag">MySQL</span>
-                            <span class="skill-tag">MariaDB</span>
-                            <span class="skill-tag">Zabbix</span>
-                            <span class="skill-tag">OPNsense</span>
-                            <span class="skill-tag">NFTables</span>
-                            <span class="skill-tag">Active Directory</span>
-                            <span class="skill-tag">Windows Server</span>
-                            <span class="skill-tag">Samba</span>
-                            <span class="skill-tag">NFS</span>
-                            <span class="skill-tag">Proxy</span>
-                            <span class="skill-tag">WordPress</span>
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS</span>
-                            <span class="skill-tag">Powershell</span>
-                            <span class="skill-tag">SNMP</span>
-                            <span class="skill-tag">Cisco</span>
-                            <span class="skill-tag">Packet Tracer</span>
-                            <span class="skill-tag">Libre Office</span>
-                            <span class="skill-tag">Excel</span>
-                            <span class="skill-tag">ufw</span>
-                            <span class="skill-tag">FTP</span>
-                            <span class="skill-tag">NTFS</span>
-                        </div>
-                    </section>
-
-                </div>
-            </aside>
-
-            <main class="lg:col-span-8 space-y-8">
-
-                <section class="panel hero-gradient">
-                    <h3 class="text-3xl font-black tracking-tight mb-2">
-                        Nisamov – Administrador de Sistemas Operativos en Red | Técnico en Sistemas Microinformáticos y Redes
-                    </h3>
-                    <p class="text-lg text-muted leading-relaxed">
-                        Especialista en Linux, infraestructura open source y documentación técnica. 
-                        Dirijo múltiples comunidades y proyectos por y para la comunidad.
-                    </p>
-                    <div class="grid md:grid-cols-3 gap-4 mt-6">
-                        <div class="stat-box">
-                            <p class="text-sm text-muted">Especialización</p>
-                            <h3 class="font-bold mt-1">Linux Systems</h3>
-                        </div>
-                        <div class="stat-box">
-                            <p class="text-sm text-muted">Enfoque</p>
-                            <h3 class="font-bold mt-1">Infraestructura & Redes</h3>
-                        </div>
-                        <div class="stat-box">
-                            <p class="text-sm text-muted">Perfil</p>
-                            <h3 class="font-bold mt-1">Technical Builder</h3>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="perfil" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-user"></i>Perfil</h2>
-                    <p class="text-muted leading-relaxed">
-                        Soy Técnico en Sistemas Microinformáticos y Redes con experiencia en administración de sistemas Linux y redes. Mi trabajo se enfoca en crear documentación técnica clara y herramientas prácticas que faciliten la gestión de infraestructuras y el aprendizaje continuo de profesionales TI.
-                    </p>
-                    <p class="text-muted leading-relaxed mt-4">
-                        He desarrollado varios proyectos open source que demuestran mi capacidad para organizar y transmitir conocimiento técnico:
-                    </p>
-                    <ul class="list-disc list-inside text-muted mt-2 space-y-1">
-                        <li><strong>LinuxCore</strong> – Repositorio integral sobre fundamentos de Linux e informática, diseñado como recurso público de referencia a largo plazo.</li>
-                        <li><strong>LinuxCommands</strong> – Base de datos estructurada con todos los comandos esenciales de Linux, precursora de LinuxCore.</li>
-                        <li><strong>Hikarune</strong> – Plataforma modular para el desarrollo de una red social privada, utilizada por una comunidad de más de 4.000 usuarios.</li>
-                    </ul>
-                    <p class="text-muted leading-relaxed mt-4">
-                        <strong>Competencias clave:</strong>
-                    </p>
-                    <ul class="list-disc list-inside text-muted mt-1 space-y-1">
-                        <li>Administración de sistemas Linux</li>
-                        <li>Redes y configuración de equipos</li>
-                        <li>Documentación técnica y formación práctica</li>
-                        <li>Colaboración en proyectos Open Source</li>
-                    </ul>
-                    <p class="text-muted leading-relaxed mt-4">
-                        Actualmente, sigo desarrollando iniciativas personales para ampliar mi conocimiento y ofrecer recursos útiles a la comunidad. Busco nuevos desafíos donde poder aportar valor y seguir creciendo profesionalmente.
-                    </p>
-                </section>
-
-                <section id="experiencia" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-briefcase"></i>Experiencia</h2>
-                    <div class="space-y-6">
-                        <div class="timeline-item">
-                            <h3 class="font-bold text-lg">Becario en Prácticas – Automatización de Sistemas</h3>
-                            <p class="text-sm text-muted">Inetum · Jornada completa · sept. 2024 – dic. 2024 · 4 meses</p>
-                            <p class="text-sm text-muted">Huesca, Aragón, España · Híbrido</p>
-                            <ul class="list-disc list-inside text-muted mt-2 space-y-1">
-                                <li>Participación en proyectos de automatización de sistemas con Ansible.</li>
-                                <li>Configuración y despliegue de infraestructuras automatizadas, aprendiendo buenas prácticas en la gestión de configuraciones y optimización de procesos de TI.</li>
-                            </ul>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Ansible</span>
-                                <span class="skill-tag">Automatización</span>
-                                <span class="skill-tag">Infraestructura</span>
-                                <span class="skill-tag">Despliegue</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="educacion" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-graduation-cap"></i>Educación</h2>
-                    <div class="space-y-6">
-                        <div class="timeline-item">
-                            <h3 class="font-bold text-lg">Técnico Administración de Sistemas Informáticos en Red</h3>
-                            <p class="text-sm text-muted">IES Sierra de Guara · Grado Superior · sept. 2025 – jun. 2027</p>
-                            <p class="text-muted text-sm mt-1">Nota: Grado Superior Administración de Sistemas Informáticos en Red</p>
-                            <div class="mt-2">
-                                <p class="text-sm font-semibold text-muted">Actividades y grupos:</p>
-                                <div class="flex flex-wrap gap-1 mt-1">
-                                    <span class="skill-tag">Linux</span>
-                                    <span class="skill-tag">Redes</span>
-                                    <span class="skill-tag">Cisco</span>
-                                    <span class="skill-tag">Packet Tracer</span>
-                                    <span class="skill-tag">Administración en sistemas informáticos</span>
-                                    <span class="skill-tag">Excel</span>
-                                    <span class="skill-tag">Libre Office</span>
-                                    <span class="skill-tag">Apache2</span>
-                                    <span class="skill-tag">ufw</span>
-                                    <span class="skill-tag">HTML5</span>
-                                    <span class="skill-tag">CSS</span>
-                                    <span class="skill-tag">Markdown</span>
-                                    <span class="skill-tag">OpenVPN</span>
-                                    <span class="skill-tag">DHCP</span>
-                                    <span class="skill-tag">DNS</span>
-                                    <span class="skill-tag">Active Directory</span>
-                                    <span class="skill-tag">Windows</span>
-                                    <span class="skill-tag">Windows Server</span>
-                                    <span class="skill-tag">Access Lists</span>
-                                    <span class="skill-tag">FTP</span>
-                                    <span class="skill-tag">NTFS</span>
-                                    <span class="skill-tag">NFS</span>
-                                    <span class="skill-tag">Samba</span>
-                                    <span class="skill-tag">Proxy</span>
-                                    <span class="skill-tag">NGINX</span>
-                                    <span class="skill-tag">WordPress</span>
-                                    <span class="skill-tag">Bash</span>
-                                    <span class="skill-tag">Linux Desktop</span>
-                                    <span class="skill-tag">Linux Server</span>
-                                    <span class="skill-tag">MySQL</span>
-                                    <span class="skill-tag">Bases de Datos</span>
-                                    <span class="skill-tag">MariaDB</span>
-                                    <span class="skill-tag">Powershell</span>
-                                    <span class="skill-tag">SNMP</span>
-                                    <span class="skill-tag">Docker</span>
-                                    <span class="skill-tag">OPNsense</span>
-                                    <span class="skill-tag">NFTables</span>
-                                    <span class="skill-tag">Copia y restauración Base de Datos</span>
-                                    <span class="skill-tag">Zabbix</span>
-                                    <span class="skill-tag">Programacion en MariaDB/MySQL</span>
-                                    <span class="skill-tag">Kuma</span>
-                                    <span class="skill-tag">Git</span>
-                                    <span class="skill-tag">Ansible</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item">
-                            <h3 class="font-bold text-lg">Técnico en Sistemas Operativos y Redes</h3>
-                            <p class="text-sm text-muted">IES Sierra de Guara · Grado Medio · sept. 2022 – dic. 2024</p>
-                            <p class="text-muted text-sm mt-1">Nota: Grado Medio Técnico en Sistemas Microinformáticos y Redes</p>
-                            <div class="mt-2">
-                                <p class="text-sm font-semibold text-muted">Actividades y grupos:</p>
-                                <div class="flex flex-wrap gap-1 mt-1">
-                                    <span class="skill-tag">Linux</span>
-                                    <span class="skill-tag">Redes</span>
-                                    <span class="skill-tag">Cisco</span>
-                                    <span class="skill-tag">Packet Tracer</span>
-                                    <span class="skill-tag">Administración en sistemas informáticos</span>
-                                    <span class="skill-tag">Excel</span>
-                                    <span class="skill-tag">Libre Office</span>
-                                    <span class="skill-tag">Apache2</span>
-                                    <span class="skill-tag">ufw</span>
-                                    <span class="skill-tag">HTML5</span>
-                                    <span class="skill-tag">CSS</span>
-                                    <span class="skill-tag">Markdown</span>
-                                    <span class="skill-tag">OpenVPN</span>
-                                    <span class="skill-tag">DHCP</span>
-                                    <span class="skill-tag">DNS</span>
-                                    <span class="skill-tag">Active Directory</span>
-                                    <span class="skill-tag">Windows</span>
-                                    <span class="skill-tag">Windows Server</span>
-                                    <span class="skill-tag">Access Lists</span>
-                                    <span class="skill-tag">FTP</span>
-                                    <span class="skill-tag">NTFS</span>
-                                    <span class="skill-tag">NFS</span>
-                                    <span class="skill-tag">Samba</span>
-                                    <span class="skill-tag">Proxy</span>
-                                    <span class="skill-tag">NGINX</span>
-                                    <span class="skill-tag">WordPress</span>
-                                    <span class="skill-tag">Bash</span>
-                                    <span class="skill-tag">Linux Desktop</span>
-                                    <span class="skill-tag">Linux Server</span>
-                                    <span class="skill-tag">Sistemas Operativos Bilingue</span>
-                                    <span class="skill-tag">Powershell</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="proyectos" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-folder-open"></i>Proyectos Destacados</h2>
-                    <div class="grid md:grid-cols-2 gap-5">
-                        <div class="repo-card">
-                            <h3 class="font-bold text-lg flex items-center gap-2">LinuxCommands <span class="status-badge">Popular</span></h3>
-                            <p class="text-sm text-muted">Base de datos estructurada con todos los comandos esenciales de Linux, precursora de LinuxCore.</p>
-                            <div class="repo-stats">
-                                <span><i class="fa-regular fa-star"></i> 28</span>
-                                <span><i class="fa-solid fa-code-fork"></i> 9</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">CLI</span>
-                                <span class="skill-tag">Documentación</span>
-                            </div>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold text-lg">RouterSwitchCommands</h3>
-                            <p class="text-sm text-muted">Guía práctica para configuración y gestión de dispositivos de red.</p>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Networking</span>
-                                <span class="skill-tag">Cisco</span>
-                                <span class="skill-tag">Routing</span>
-                            </div>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold text-lg">LinuxCore</h3>
-                            <p class="text-sm text-muted">Repositorio integral sobre fundamentos de Linux e informática, diseñado como recurso público de referencia a largo plazo.</p>
-                            <div class="repo-stats">
-                                <span><i class="fa-regular fa-star"></i> 3</span>
-                                <span><i class="fa-solid fa-code-fork"></i> 1</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Fundamentos</span>
-                                <span class="skill-tag">Educación</span>
-                            </div>
-                            <a href="https://linuxcore.site/" target="_blank" class="text-blue-600 text-sm hover:underline mt-1 inline-block"><i class="fa-regular fa-link"></i> linuxcore.site</a>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold text-lg">Victrix</h3>
-                            <p class="text-sm text-muted">Servicio dedicado para Debian · Paquete .deb y proceso de instalación.</p>
-                            <div class="repo-stats">
-                                <span><i class="fa-regular fa-star"></i> 13</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Debian</span>
-                                <span class="skill-tag">Paquete .deb</span>
-                                <span class="skill-tag">Automatización</span>
-                            </div>
-                        </div>
-                        <div class="repo-card md:col-span-2">
-                            <h3 class="font-bold text-lg flex items-center gap-2">Hikarune <span class="status-badge">En desarrollo</span></h3>
-                            <p class="text-sm text-muted">Plataforma modular para el desarrollo de una red social privada, utilizada por una comunidad de más de 4.000 usuarios.</p>
-                            <div class="flex flex-wrap gap-1 mt-2">
-                                <span class="skill-tag">Docker</span>
-                                <span class="skill-tag">DNS</span>
-                                <span class="skill-tag">CNAME</span>
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Infraestructura</span>
-                            </div>
-                            <div class="mt-1 flex flex-wrap gap-3">
-                                <a href="https://hikarune.online" target="_blank" class="text-blue-600 text-sm hover:underline"><i class="fa-regular fa-link"></i> hikarune.online</a>
-                                <a href="https://chat.hikarune.online/" target="_blank" class="text-blue-600 text-sm hover:underline"><i class="fa-regular fa-comment"></i> chat.hikarune.online</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="aptitudes" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-list-check"></i>Aptitudes</h2>
-                    <div class="grid md:grid-cols-2 gap-5">
-                        <div class="repo-card">
-                            <h3 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-desktop text-blue-500"></i>Sistemas Operativos</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Debian</span>
-                                <span class="skill-tag">Ubuntu</span>
-                                <span class="skill-tag">Windows</span>
-                                <span class="skill-tag">Windows Server</span>
-                            </div>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-gears text-blue-500"></i>Infraestructura & Automatización</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="skill-tag">Docker</span>
-                                <span class="skill-tag">Ansible</span>
-                                <span class="skill-tag">Automatización</span>
-                                <span class="skill-tag">Despliegue</span>
-                                <span class="skill-tag">Servicios</span>
-                            </div>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-network-wired text-blue-500"></i>Redes</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="skill-tag">DNS</span>
-                                <span class="skill-tag">DHCP</span>
-                                <span class="skill-tag">OpenVPN</span>
-                                <span class="skill-tag">Cisco</span>
-                                <span class="skill-tag">Packet Tracer</span>
-                                <span class="skill-tag">Routing</span>
-                                <span class="skill-tag">Switching</span>
-                                <span class="skill-tag">Access Lists</span>
-                                <span class="skill-tag">NFTables</span>
-                                <span class="skill-tag">OPNsense</span>
-                            </div>
-                        </div>
-                        <div class="repo-card">
-                            <h3 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-pen-fancy text-blue-500"></i>Documentación & Desarrollo</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="skill-tag">Markdown</span>
-                                <span class="skill-tag">Guías técnicas</span>
-                                <span class="skill-tag">Bash</span>
-                                <span class="skill-tag">Git</span>
-                                <span class="skill-tag">HTML5</span>
-                                <span class="skill-tag">CSS</span>
-                                <span class="skill-tag">Powershell</span>
-                                <span class="skill-tag">MySQL</span>
-                                <span class="skill-tag">MariaDB</span>
-                            </div>
-                        </div>
-                        <div class="repo-card md:col-span-2">
-                            <h3 class="font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-server text-blue-500"></i>Servicios & Aplicaciones</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="skill-tag">Apache2</span>
-                                <span class="skill-tag">NGINX</span>
-                                <span class="skill-tag">Proxy</span>
-                                <span class="skill-tag">FTP</span>
-                                <span class="skill-tag">Samba</span>
-                                <span class="skill-tag">NFS</span>
-                                <span class="skill-tag">Active Directory</span>
-                                <span class="skill-tag">WordPress</span>
-                                <span class="skill-tag">Zabbix</span>
-                                <span class="skill-tag">SNMP</span>
-                                <span class="skill-tag">ufw</span>
-                                <span class="skill-tag">Libre Office</span>
-                                <span class="skill-tag">Excel</span>
-                                <span class="skill-tag">NTFS</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="recursos" class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-image"></i>Recursos</h2>
-                    <div class="banner-grid">
-                        <a href="https://www.linkedin.com/in/nisamov/" target="_blank" class="banner-item">
-                            <img src="./assets/b1.png" alt="LinkedIn">
-                            <span class="banner-label"><i class="fa-brands fa-linkedin mr-1"></i>LinkedIn</span>
-                        </a>
-                        <a href="https://linuxcore.site/" target="_blank" class="banner-item">
-                            <img src="./assets/b2.png" alt="LinuxCore">
-                            <span class="banner-label"><i class="fa-brands fa-linux mr-1"></i>LinuxCore</span>
-                        </a>
-                        <a href="https://nisamov.is-a.dev/" target="_blank" class="banner-item">
-                            <img src="./assets/b3.png" alt="nisamov.is-a.dev">
-                            <span class="banner-label"><i class="fa-solid fa-globe mr-1"></i>nisamov.is-a.dev</span>
-                        </a>
-                        <a href="mailto:nisamov.contact@gmail.com?subject=Contacto%20desde%20GitHub&body=Hola%2C%20me%20gustaría%20ponerme%20en%20contacto%20contigo." class="banner-item">
-                            <img src="./assets/b4.png" alt="Contacto">
-                            <span class="banner-label"><i class="fa-regular fa-envelope mr-1"></i>Contacto</span>
-                        </a>
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h2 class="section-title"><i class="fa-regular fa-chart-bar"></i>Actividad GitHub</h2>
-                    <img src="https://ghchart.rshah.org/0969da/Nisamov" class="w-full rounded-xl shadow-sm" alt="GitHub contributions chart">
-                    <p class="text-sm text-muted mt-3"><i class="fa-regular fa-calendar mr-1"></i>743 contribuciones en el último año</p>
-                </section>
-
-            </main>
-
-        </div>
+<main>
+  <div class="box">
+    <div class="box-h"><span class="t"><b>nisamov</b> / README.md</span></div>
+    <div class="box-b">
+      <h2>Hola, soy Nisamov</h2>
+      <p>Soy técnico en sistemas y estudiante del Grado Superior de Administración de Sistemas Informáticos en Red. Administro sistemas Linux y redes, y llevo dos proyectos grandes: una documentación técnica de Linux en español y una red social propia con miles de usuarios.</p>
+      <ul>
+        <li><a href="#linuxcore"><b>Linux Core</b></a>: documentación, comandos y herramientas de Linux en español.</li>
+        <li><a href="#hikarune"><b>Hikarune</b></a>: red social autoalojada con más de 4.000 usuarios.</li>
+      </ul>
     </div>
+  </div>
 
-    <footer class="text-center py-8 text-sm text-muted border-t border-line mt-10">
-        <p>© Nisamov · Administrador Técnico de Sistemas y Redes</p>
-    </footer>
+  <div class="box" id="linuxcore">
+    <div class="box-h"><span class="t"><b>linuxcore</b> / linuxcore</span><span class="lab">Public</span></div>
+    <div class="box-b">
+      <div class="sec-title"><h2>Linux Core</h2></div>
+      <p>Documentación de Linux en español: comandos, administración de sistemas, redes, seguridad, servicios, Bash, almacenamiento y fundamentos de GNU/Linux. Pensado como recurso de referencia a largo plazo y de uso libre.</p>
+      <div class="topics"><span>linux</span><span>documentación</span><span>bash</span><span>administración-de-sistemas</span><span>redes</span><span>seguridad</span><span>español</span><span>docker</span></div>
+      <div class="stats"><span><span class="dot" style="background:#f1e05a"></span>JSON</span><span>8 estrellas</span><span>4 forks</span><span>Más de 400 comandos documentados</span></div>
+      <h3>Qué incluye</h3>
+      <ul>
+        <li>Explorador web de comandos y de distribuciones Linux en <a href="https://linuxcore.site" target="_blank" rel="noopener">linuxcore.site</a>, alimentado por una base de datos JSON que se genera automáticamente.</li>
+        <li>CLI offline, al estilo tldr, que descarga la base de comandos y permite consultar o buscar sin conexión.</li>
+        <li>Imagen Docker publicada en GHCR para ejecutar la web en local: <code>ghcr.io/nisamov/linuxcore</code>.</li>
+        <li>Flujos de trabajo en GitHub Actions para generar la base de datos, validar Markdown y detectar secretos.</li>
+        <li>Guía de contribución, plantilla de Pull Request en español y CHANGELOG versionado.</li>
+      </ul>
+    </div>
+    <table class="files">
+      <tr class="d"><td><span class="fi">▸</span>documentacion</td><td>Sistema, redes, seguridad, servicios, infraestructura, programación y bases de datos</td></tr>
+      <tr class="d"><td><span class="fi">▸</span>ejercicios</td><td>Prácticas de bases de datos y PHP</td></tr>
+      <tr class="d"><td><span class="fi">▸</span>json</td><td>Comandos por categorías, distribuciones y servicios</td></tr>
+      <tr class="d"><td><span class="fi">▸</span>cli</td><td>Consulta de comandos sin conexión</td></tr>
+      <tr class="d"><td><span class="fi">▸</span>docker</td><td>Dockerfile de la imagen publicada</td></tr>
+      <tr class="d"><td><span class="fi">▸</span>.github</td><td>Workflows, esquemas, scripts y plantillas</td></tr>
+      <tr><td><span class="fi">▪</span>CHANGELOG.md</td><td>Historial de versiones</td></tr>
+      <tr><td><span class="fi">▪</span>README.md</td><td>Índice por temas</td></tr>
+    </table>
+    <div class="box-b" style="border-top:1px solid var(--line);padding:14px 32px">
+      <a href="https://linuxcore.site" target="_blank" rel="noopener">Abrir linuxcore.site</a> &nbsp;·&nbsp;
+      <a href="https://github.com/linuxcore" target="_blank" rel="noopener">Repositorio en GitHub</a> &nbsp;·&nbsp;
+      <a href="https://github.com/nisamov/linuxcore" target="_blank" rel="noopener">nisamov/linuxcore</a>
+    </div>
+  </div>
 
+  <div class="box" id="hikarune">
+    <div class="box-h"><span class="t"><b>hikarune</b> / hikarune.online</span><span class="lab" style="color:var(--gr);border-color:#238636">En producción</span></div>
+    <div class="box-b">
+      <div class="sec-title"><h2>Hikarune</h2></div>
+      <p>Red social propia, modular y autoalojada. Más de 4.000 personas la usan a diario, y yo me encargo de todo: desarrollo, servidor, contenedores, dominios, copias de seguridad y moderación.</p>
+      <div class="topics"><span>red-social</span><span>docker</span><span>autoalojado</span><span>nginx</span><span>dns</span><span>python</span><span>comunidades</span></div>
+      <div class="stats"><span><span class="dot" style="background:#3572A5"></span>Python</span><span>Más de 4.000 usuarios</span><span>Edad mínima: 14 años</span></div>
+      <h3>Funcionalidades</h3>
+      <ul>
+        <li>Comunidades con niveles, personalización con iconos, emojis y stickers, y moderación con baneo compartido reversible.</li>
+        <li>Economía interna con la moneda Bits y un fondo comunitario.</li>
+        <li>Mensajería, Markdown ampliado, sonidos de notificación y traductor integrado.</li>
+        <li>Chat propio en <a href="https://chat.hikarune.online/" target="_blank" rel="noopener">chat.hikarune.online</a>.</li>
+      </ul>
+    </div>
+    <table class="files">
+      <tr><td><span class="fi">▪</span>Hikarune</td><td>Aplicación principal, desplegada con Docker</td></tr>
+      <tr><td><span class="fi">▪</span>Nginx Proxy Manager</td><td>Proxy inverso, dominios y certificados</td></tr>
+      <tr><td><span class="fi">▪</span>Uptime Kuma</td><td>Monitorización de servicios</td></tr>
+      <tr><td><span class="fi">▪</span>Herramientas internas</td><td>Paneles y utilidades de administración en Python</td></tr>
+    </table>
+    <div class="box-b" style="border-top:1px solid var(--line);padding:14px 32px">
+      <a href="https://hikarune.online" target="_blank" rel="noopener">Abrir hikarune.online</a> &nbsp;·&nbsp;
+      <a href="https://chat.hikarune.online/" target="_blank" rel="noopener">Abrir el chat</a>
+    </div>
+  </div>
+
+  <h2 id="otros" style="font-size:16px;font-weight:600;margin:32px 0 12px">Otros repositorios</h2>
+  <div class="two">
+    <div class="pin"><a class="n" href="https://github.com/nisamov/victrix" target="_blank" rel="noopener">victrix</a> <span class="lab">Public</span><p>Servicio dedicado para Debian. Paquete .deb y proceso de instalación.</p><div class="stats" style="margin:0"><span><span class="dot" style="background:#89e051"></span>Shell</span><span>11 estrellas</span></div></div>
+    <div class="pin"><a class="n" href="https://github.com/nisamov/TFGISA" target="_blank" rel="noopener">TFGISA</a> <span class="lab">Public</span><p>Trabajo de fin de grado del Técnico Superior en Administración de Sistemas Informáticos en Red.</p><div class="stats" style="margin:0"><span>5 estrellas</span></div></div>
+    <div class="pin"><a class="n" href="https://github.com/nisamov/LinuxCommands" target="_blank" rel="noopener">LinuxCommands</a> <span class="lab">Archivado</span><p>Comandos, herramientas y procesos de Linux. Origen de Linux Core.</p><div class="stats" style="margin:0"><span><span class="dot" style="background:#89e051"></span>Shell</span><span>27 estrellas</span><span>9 forks</span></div></div>
+    <div class="pin"><a class="n" href="https://gist.github.com/nisamov" target="_blank" rel="noopener">Gists</a> <span class="lab">Public</span><p>Configuraciones de laboratorio: Kea DHCP4 y Bind9 con zona directa e inversa.</p><div class="stats" style="margin:0"><span><a href="https://gist.github.com/nisamov/8967a84156e7034563a610bf97036ee9" target="_blank" rel="noopener">Kea DHCP4</a></span><span><a href="https://gist.github.com/nisamov/723ce55c6aca53fa5f182b725bb4da00" target="_blank" rel="noopener">Bind9</a></span></div></div>
+  </div>
+
+  <div class="box" id="trayectoria">
+    <div class="box-h"><span class="t"><b>nisamov</b> / trayectoria</span></div>
+    <div class="box-b">
+      <div class="tl"><time>2025 – 2027</time><div><b>Grado Superior en Administración de Sistemas Informáticos en Red</b><p>IES Sierra de Guara. Linux y Windows Server, Active Directory, Docker, OPNsense, NFTables, Zabbix, MariaDB, Ansible y Git.</p></div></div>
+      <div class="tl"><time>sept. – dic. 2024</time><div><b>Prácticas de automatización de sistemas · Inetum</b><p>Huesca, modalidad híbrida. Automatización con Ansible, despliegue de infraestructura y gestión de configuración.</p></div></div>
+      <div class="tl"><time>2022 – 2024</time><div><b>Técnico en Sistemas Microinformáticos y Redes</b><p>IES Sierra de Guara. Linux, redes, Cisco, Apache2, DHCP, DNS, OpenVPN, Samba, NFS y Bash.</p></div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span class="t"><b>nisamov</b> / stack</span></div>
+    <div class="box-b">
+      <dl class="st">
+        <dt>Sistemas</dt><dd>Linux, Debian, Ubuntu, Windows Server, Active Directory, PowerShell</dd>
+        <dt>Redes</dt><dd>DNS, DHCP, OpenVPN, Cisco, OPNsense, NFTables, ufw, listas de acceso</dd>
+        <dt>Automatización</dt><dd>Docker, Ansible, Bash, Git, Zabbix, SNMP</dd>
+        <dt>Servicios</dt><dd>Apache2, NGINX, proxy, Samba, NFS, FTP, WordPress</dd>
+        <dt>Datos</dt><dd>MySQL, MariaDB, copias y restauración</dd>
+        <dt>Documentación</dt><dd>Markdown, HTML, CSS</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="box" id="contacto">
+    <div class="box-h"><span class="t"><b>nisamov</b> / contacto</span></div>
+    <div class="box-b">
+      <p>Para trabajo, colaboraciones o dudas sobre mis proyectos escríbeme a <a href="mailto:nisamov.contact@gmail.com">nisamov.contact@gmail.com</a>.</p>
+      <p style="margin:0"><a href="https://www.linkedin.com/in/nisamov/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/nisamov" target="_blank" rel="noopener">GitHub</a> · <a href="https://hub.docker.com/u/nisamov" target="_blank" rel="noopener">Docker Hub</a> · <a href="https://stackoverflow.com/users/25016143/nisamov" target="_blank" rel="noopener">Stack Overflow</a> · <a href="https://twitter.com/Nisamov_" target="_blank" rel="noopener">X</a></p>
+    </div>
+  </div>
+</main>
+</div>
+<footer>© 2026 Nisamov</footer>
 </body>
 </html>
